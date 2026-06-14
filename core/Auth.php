@@ -13,6 +13,17 @@ class Auth {
         }
     }
 
+    public static function check() {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+
+        if (!isset($_SESSION['user_id'])) {
+            header("Location: OOP(PHP)/auth_posts/public/login");
+            exit();
+        }
+    }
+
     public static function username() {
         if (session_status() === PHP_SESSION_NONE) {
             session_start();

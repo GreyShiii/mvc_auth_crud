@@ -10,21 +10,46 @@ class AuthController {
         $this->user = $user;
     }
 
-    public function showRegister() {
-        Auth::guest();
-        require __DIR__ . "/../views/auth/register.php";
-        exit();
-    }
-
     public function showLogin() {
-        Auth::guest();
+        Auth::check();
         require __DIR__ . "/../views/auth/login.php";
         exit();
     }
 
-    public function showDashboard() {
-        $username = Auth::username();
-        require __DIR__ . "/../views/posts/index.php";
+    public function loginUser() {
+        $email = $_POST['email'];
+        $password = $_POST['password'];
+        $user = $this->user->findByEmail($email);
+
+        if (empty($email) || empty($password)) {
+            Auth::setFlash('error', 'Please fill all fields');
+            header("Location: /OOP(PHP)/auth_posts/public/login");
+            exit();
+        }
+
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            Auth::setFlash('error', 'Invalid email format');
+            header("Location: /OOP(PHP)/auth_posts/public/login");
+            exit();
+        }
+
+        if (!$user || !password_verify($password, $user['password'])) {
+            Auth::setFlash('error', 'Invalid email or password');
+            header("Location: /OOP(PHP)/auth_posts/public/login");
+            exit();
+        }
+
+
+        session_start();
+        $_SESSION['user_id'] = $user['id'];
+        $_SESSION['username'] = $user['username'];
+        header("Location: /OOP(PHP)/auth_posts/public/dashboard");
+        exit();
+    }
+
+    public function showRegister() {
+        Auth::guest();
+        require __DIR__ . "/../views/auth/register.php";
         exit();
     }
 
@@ -68,37 +93,6 @@ class AuthController {
         $this->user->create($username, $email, $password);
         Auth::setFlash('success', 'Account created successfully');
         header("Location: /OOP(PHP)/auth_posts/public/login");
-        exit();
-    }
-
-    public function loginUser() {
-        $email = $_POST['email'];
-        $password = $_POST['password'];
-        $user = $this->user->findByEmail($email);
-
-        if (empty($email) || empty($password)) {
-            Auth::setFlash('error', 'Please fill all fields');
-            header("Location: /OOP(PHP)/auth_posts/public/login");
-            exit();
-        }
-
-        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            Auth::setFlash('error', 'Invalid email format');
-            header("Location: /OOP(PHP)/auth_posts/public/login");
-            exit();
-        }
-
-        if (!$user || !password_verify($password, $user['password'])) {
-            Auth::setFlash('error', 'Invalid email or password');
-            header("Location: /OOP(PHP)/auth_posts/public/login");
-            exit();
-        }
-
-
-        session_start();
-        $_SESSION['user_id'] = $user['id'];
-        $_SESSION['username'] = $user['username'];
-        header("Location: /OOP(PHP)/auth_posts/public/dashboard");
         exit();
     }
 

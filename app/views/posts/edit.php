@@ -8,7 +8,7 @@
 </head>
 <body>
     <h2>Edit Post</h2>
-    <form action="" method="POST">
+    <form action="/OOP(PHP)/auth_posts/public/edit" method="POST">
         <input type="text" name="title" value="<?= $post['title'] ?>"><br>
         <input type="text" name="body" value="<?= $post['bodyt'] ?>"><br>
         <button type="submit">Update post</button>

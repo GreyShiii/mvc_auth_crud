@@ -10,22 +10,22 @@ class PostController {
         $this->post = $post;
     }
 
+    public function index() {
+        Auth::check();
+        $userId = $_GET['user_id'];
+        $username = Auth::username();
+        $posts = $this->post->getPosts($userId);
+        require __DIR__ . "/../views/posts/index.php";
+        exit();
+    }
+
     public function showCreate() {
-        Auth::guest();
-        $users = $this->post->getPosts();
-        require __DIR__ . '../views/posts/index.php';
+        Auth::check();
+        require __DIR__ . '/../views/posts/create.php';
         exit();
     }
 
-    public function showEdit() {
-        Auth::guest();
-        $id = $_GET['id'];
-        $user = $this->post->getById($id);
-        require __DIR__ . '../views/posts/edit.php';
-        exit();
-    }
-
-    public function createPost(string $title, string $body) {
+    public function createPost() {
         $title = $_POST['title'];
         $body = $_POST['body'];
 
@@ -34,12 +34,34 @@ class PostController {
         exit();
     }
 
-    public function editPost(string $title, string $body, int $id) {
+    public function showEdit() {
+        Auth::check();
+        $id = $_GET['id'];
+        $post = $this->post->getById($id);
+        require __DIR__ . '../views/posts/edit.php';
+        exit();
+    }
+
+    public function showPost() {
+        $username = Auth::username();
+        require __DIR__ . "/../views/posts/index.php";
+        exit();
+    }
+
+
+    public function editPost() {
         $title = $_POST['title'];
         $body = $_POST['body'];
         $id = $_GET['id'];
 
         $this->post->editPost($title, $body, $id);
+        header("Location: /OOP(PHP)/auth_posts/public/dashboard");
+        exit();
+    }
+
+    public function deletePost() {
+        $id = $_GET['id'];
+        $this->post->deletePost($id);
         header("Location: /OOP(PHP)/auth_posts/public/dashboard");
         exit();
     }

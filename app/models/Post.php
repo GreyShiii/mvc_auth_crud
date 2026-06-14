@@ -11,9 +11,9 @@ class Post {
         $this->db = Database::connect();
     }
 
-    public function getPosts() {
-        $stmt = $this->db->prepare("SELECT * FROM {$this->table}");
-        $stmt->execute();
+    public function getPosts($userId) {
+        $stmt = $this->db->prepare("SELECT * FROM {$this->table} WHERE user_id = :user_id");
+        $stmt->execute([':user_id' => $userId]);
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
@@ -31,6 +31,11 @@ class Post {
             ':title' => $title,
             ':body' => $body
         ]);
+    }
+
+    public function deletePost(int $id) {
+        $stmt = $this->db->prepare("DELETE FROM {$this->table} WHERE id = :id");
+        return $stmt->execute([':id' => $id]);
     }
 
     public function getById(int $id) {

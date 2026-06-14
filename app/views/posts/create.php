@@ -7,7 +7,7 @@
 </head>
 <body>
     <h2>Create Post</h2>
-    <form action="" method="POST">
+    <form action="/OOP(PHP)/auth_posts/public/create" method="POST">
         <input type="text" name="title" placeholder="Title"><br>
         <input type="text" name="body" placeholder="Body"><br>
         <button type="submit">Create post</button>

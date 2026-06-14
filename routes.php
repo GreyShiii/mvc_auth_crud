@@ -1,14 +1,11 @@
 <?php
+// AUTH
 $router->get('/register', function() use ($authController) {
     $authController->showRegister();
 })
 
 ->get('/login', function() use ($authController) {
     $authController->showLogin();
-})
-
-->get('/dashboard', function() use ($authController) {
-    $authController->showDashboard();
 })
 
 ->post('/register', function() use ($authController) {
@@ -23,8 +20,17 @@ $router->get('/register', function() use ($authController) {
     $authController->destroy();
 })
 
+// POSTS
+->get('/dashboard', function() use ($postController) {
+    $postController->index();
+})
+
 ->get('/create', function() use ($postController) {
     $postController->showCreate();
+})
+
+->post('/create', function() use ($postController) {
+    $postController->createPost();
 })
 
 ->get('/edit', function() use ($postController) {
@@ -32,10 +38,10 @@ $router->get('/register', function() use ($authController) {
 })
 
 ->post('/create', function() use ($postController) {
-    $postController->createPost();
+    $postController->editPost();
 })
 
-->post('/create', function() use ($postController) {
-    $postController->editPost();
+->get('/destroy', function() use ($postController) {
+    $postController->deletePost();
 });
 ?>
