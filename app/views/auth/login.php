@@ -16,7 +16,7 @@
     <?php if($success): ?>
         <p style="color:green;"><?= $success ?></p>
     <?php endif; ?>
-    <form action="" method="POST">
+    <form action="/OOP(PHP)/auth_posts/public/login" method="POST">
         <input type="text" name="email" placeholder="Email"><br>
         <input type="password" name="password" placeholder="Password"><br>
         <button type="submit">Login</button>

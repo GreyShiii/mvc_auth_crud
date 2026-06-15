@@ -12,7 +12,7 @@ class PostController {
 
     public function index() {
         Auth::check();
-        $userId = $_GET['user_id'];
+        $userId = Auth::id();
         $username = Auth::username();
         $posts = $this->post->getPosts($userId);
         require __DIR__ . "/../views/posts/index.php";
@@ -28,8 +28,9 @@ class PostController {
     public function createPost() {
         $title = $_POST['title'];
         $body = $_POST['body'];
+        $userId = Auth::id();
 
-        $this->post->createPost($title, $body);
+        $this->post->createPost($userId ,$title, $body);
         header("Location: /OOP(PHP)/auth_posts/public/dashboard");
         exit();
     }
@@ -38,7 +39,7 @@ class PostController {
         Auth::check();
         $id = $_GET['id'];
         $post = $this->post->getById($id);
-        require __DIR__ . '../views/posts/edit.php';
+        require __DIR__ . '/../views/posts/edit.php';
         exit();
     }
 
@@ -52,7 +53,7 @@ class PostController {
     public function editPost() {
         $title = $_POST['title'];
         $body = $_POST['body'];
-        $id = $_GET['id'];
+        $id = (int)$_POST['id'];
 
         $this->post->editPost($title, $body, $id);
         header("Location: /OOP(PHP)/auth_posts/public/dashboard");

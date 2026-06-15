@@ -11,7 +11,7 @@ class AuthController {
     }
 
     public function showLogin() {
-        Auth::check();
+        Auth::guest();
         require __DIR__ . "/../views/auth/login.php";
         exit();
     }

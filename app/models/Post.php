@@ -14,12 +14,13 @@ class Post {
     public function getPosts($userId) {
         $stmt = $this->db->prepare("SELECT * FROM {$this->table} WHERE user_id = :user_id");
         $stmt->execute([':user_id' => $userId]);
-        return $stmt->fetch(PDO::FETCH_ASSOC);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public function createPost(string $title, string $body) {
-        $stmt = $this->db->prepare("INSERT INTO {$this->table} (title, body) VALUES (:title, :body)");
+    public function createPost(int $userId, string $title, string $body) {
+        $stmt = $this->db->prepare("INSERT INTO {$this->table} (user_id, title, body) VALUES (:user_id, :title, :body)");
         return $stmt->execute([
+            ':user_id' => $userId,
             ':title' => $title,
             ':body' => $body
         ]);
@@ -29,7 +30,8 @@ class Post {
         $stmt = $this->db->prepare("UPDATE {$this->table} SET title = :title, body = :body WHERE id = :id");
         return $stmt->execute([
             ':title' => $title,
-            ':body' => $body
+            ':body' => $body,
+            ':id' => $id
         ]);
     }
 

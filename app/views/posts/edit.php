@@ -9,8 +9,9 @@
 <body>
     <h2>Edit Post</h2>
     <form action="/OOP(PHP)/auth_posts/public/edit" method="POST">
+        <input type="hidden" name="id" value="<?= $post['id'] ?>">
         <input type="text" name="title" value="<?= $post['title'] ?>"><br>
-        <input type="text" name="body" value="<?= $post['bodyt'] ?>"><br>
+        <input type="text" name="body" value="<?= $post['body'] ?>"><br>
         <button type="submit">Update post</button>
         <a href="/OOP(PHP)/auth_posts/public/dashboard">Cancel</a>
     </form>

@@ -19,7 +19,7 @@ class Auth {
         }
 
         if (!isset($_SESSION['user_id'])) {
-            header("Location: OOP(PHP)/auth_posts/public/login");
+            header("Location: /OOP(PHP)/auth_posts/public/login");
             exit();
         }
     }

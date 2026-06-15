@@ -37,7 +37,7 @@ $router->get('/register', function() use ($authController) {
     $postController->showEdit();
 })
 
-->post('/create', function() use ($postController) {
+->post('/edit', function() use ($postController) {
     $postController->editPost();
 })
 

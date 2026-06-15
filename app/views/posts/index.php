@@ -34,8 +34,8 @@
                 <td><?= $post['title'] ?></td>
                 <td><?= $post['body'] ?></td>
                 <td>
-                    <a href="/OOP(PHP)/auth_posts/public/posts?id=<?= $post['id'] ?>">Edit</a>
-                    <a href="/OOP(PHP)/auth_posts/public/posts?id=<?= $post['id'] ?>">Delete</a>
+                    <a href="/OOP(PHP)/auth_posts/public/edit?id=<?= $post['id'] ?>">Edit</a>
+                    <a href="/OOP(PHP)/auth_posts/public/destroy?id=<?= $post['id'] ?>">Delete</a>
                 </td>
             </tr>
         <?php endforeach; ?>
